@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scenáre elektrizačnej sústavy SR 2010–2050 | Andrej Nosko</title>
+<meta name="description" content="Interaktívny model elektrizačnej sústavy Slovenska 2010–2050: jadrové bloky, nový jadrový zdroj, fotovoltika, vietor, batérie, flexibilita a spotreba po zložkách vrátane zimnej špičky. Autor: Andrej Nosko.">
+<meta name="author" content="Andrej Nosko">
+<link rel="canonical" href="https://scenare.nosko.sk/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:title" content="Scenáre elektrizačnej sústavy SR 2010–2050">
+<meta property="og:description" content="Zostavte si vlastnú cestu pre slovenskú elektrizačnú sústavu: reaktory, nové jadro, OZE, batérie, flexibilita a zimná špička.">
+<meta property="og:url" content="https://scenare.nosko.sk/">
+<meta property="og:site_name" content="Andrej Nosko">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Scenáre elektrizačnej sústavy SR","url":"https://scenare.nosko.sk/","inLanguage":"sk","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Interaktívny model elektrizačnej sústavy Slovenska 2010–2050: jadrové bloky, nový jadrový zdroj, fotovoltika, vietor, batérie, flexibilita a spotreba po zložkách vrátane zimnej špičky.","author":{"@type":"Person","name":"Andrej Nosko","url":"https://www.nosko.sk/"}}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GJWT7NCLQJ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GJWT7NCLQJ');</script>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F2F4F5;--surface:#FFFFFF;--surface-2:#E9EDEF;--ink:#16222C;--muted:#5A6772;--faint:#8A96A0;--line:#D8DEE2;--grid:#E4E8EB;
+  --accent:#1D5C96;--accent-soft:#DCE8F3;--good:#1F7A4D;--good-soft:#DDF0E5;--warn:#9A6200;--warn-soft:#FAEBCB;--bad:#B23A2A;--bad-soft:#F7DFDA;
+  --cons:#C8402E;
+  --s-B3:#2E2780;--s-B4:#463DA8;--s-M1:#6258C9;--s-M2:#857CDD;--s-M3:#A9A2EA;--s-M4:#CAC5F4;--s-NB:#C9477F;--s-SMR:#EE9BBE;
+  --s-coal:#6B6A66;--s-gas:#E0662F;--s-hydro:#2A78D6;--s-bio:#2F8A2F;--s-solar:#E8A200;--s-wind:#1BAF7A;
+--s-bat:#3F4E5C;--c-base:#7D8B96;--c-ev:#2A78D6;--c-hp:#E0662F;--c-ind:#6250D6;--c-dc:#1BAF7A;--c-loss:#E8A200;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0E151B;--surface:#151F28;--surface-2:#1C2833;--ink:#E4EAEE;--muted:#9AA8B3;--faint:#6F7E89;--line:#26343F;--grid:#1F2B35;
+  --accent:#72AADF;--accent-soft:#1B3148;--good:#5CC38D;--good-soft:#173527;--warn:#E7B24E;--warn-soft:#3A2E14;--bad:#F08472;--bad-soft:#3E1F1A;
+  --cons:#FF8A73;
+  --s-B3:#C3BDF7;--s-B4:#A69EEF;--s-M1:#8A81E2;--s-M2:#7067CF;--s-M3:#5850B4;--s-M4:#433A98;--s-NB:#E57FA9;--s-SMR:#A83E6C;
+  --s-coal:#8E8D88;--s-gas:#E97B4A;--s-hydro:#4E95E8;--s-bio:#47A847;--s-solar:#E9B02E;--s-wind:#2BC08A;--s-bat:#A9B7C3;--c-base:#8E9CA7;--c-ev:#4E95E8;--c-hp:#E97B4A;--c-ind:#9085E9;--c-dc:#2BC08A;--c-loss:#E9B02E;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0E151B;--surface:#151F28;--surface-2:#1C2833;--ink:#E4EAEE;--muted:#9AA8B3;--faint:#6F7E89;--line:#26343F;--grid:#1F2B35;
+  --accent:#72AADF;--accent-soft:#1B3148;--good:#5CC38D;--good-soft:#173527;--warn:#E7B24E;--warn-soft:#3A2E14;--bad:#F08472;--bad-soft:#3E1F1A;
+  --cons:#FF8A73;
+  --s-B3:#C3BDF7;--s-B4:#A69EEF;--s-M1:#8A81E2;--s-M2:#7067CF;--s-M3:#5850B4;--s-M4:#433A98;--s-NB:#E57FA9;--s-SMR:#A83E6C;
+  --s-coal:#8E8D88;--s-gas:#E97B4A;--s-hydro:#4E95E8;--s-bio:#47A847;--s-solar:#E9B02E;--s-wind:#2BC08A;--s-bat:#A9B7C3;--c-base:#8E9CA7;--c-ev:#4E95E8;--c-hp:#E97B4A;--c-ind:#9085E9;--c-dc:#2BC08A;--c-loss:#E9B02E;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:20px 48px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1}
+h2{font-size:18px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.eyebrow{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.04em}
+header{display:flex;flex-direction:column;gap:8px}
+header p{margin:0;color:var(--muted);max-width:70ch}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets span{font-size:13px;color:var(--muted);margin-right:4px}
+button{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--faint)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.main{display:flex;flex-direction:column;gap:16px}
+.yearbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.yearbar label{font-family:var(--f-display);font-weight:600;font-size:16px}
+.yearbar input{flex:1;min-width:160px;accent-color:var(--accent)}
+.yearbar output{font-family:var(--f-mono);font-size:20px;font-weight:500;min-width:4ch}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--surface-2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-family:var(--f-mono);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .v small{font-size:12px;color:var(--muted);font-weight:400}
+.kpi .s{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:500;border-radius:999px;padding:1px 8px;margin-top:2px;align-self:flex-start}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.legend i.line{width:16px;height:0;border-top:2px dashed var(--cons);border-radius:0}
+.chart{position:relative;width:100%;height:420px}
+.chart.small{height:170px}
+.chart.mid{height:300px}
+.legend i.line.dot{border-top:2px dotted var(--muted)}
+@media (max-width:560px){.chart{height:340px}}
+.charthead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.charthead p{margin:0;font-size:12px;color:var(--muted)}
+aside{display:flex;flex-direction:column;gap:12px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sec+.sec{border-top:1px solid var(--line);padding-top:14px}
+.sec .hint{font-size:12px;color:var(--muted);margin:-6px 0 0}
+.sl{display:flex;flex-direction:column;gap:2px}
+.sl-top{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.sl-top label{color:var(--muted)}
+.sl-top output{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.unit{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.unit.off .pair{opacity:.4}
+.unit-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer}
+.unit-h input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.unit-h i{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.unit-h small{color:var(--muted);font-weight:400;font-size:12px;margin-left:auto}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.notes{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.notes a{color:var(--accent)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+textarea{width:100%;height:140px;font-family:var(--f-mono);font-size:11px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+.site-foot{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.site-foot a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Bilancia elektriny SR · 2010–2050 · TWh za rok a GW v špičke</div>
+    <h1>Scenáre elektrizačnej sústavy SR</h1>
+    <p>Zostavte si vlastnú cestu pre slovenskú sústavu. Zapnite alebo vypnite reaktory, posuňte roky ich odstavenia, pridajte nový jadrový zdroj, fotovoltiku, vietor a batérie, poskladajte spotrebu z jednotlivých zložiek a nastavte, koľko z nej dokáže byť flexibilná. Roky do 2025 sú približná história, všetko potom je váš scenár.</p>
+    <noscript><p>Interaktívny model potrebuje zapnutý JavaScript. Popis predpokladov modelu nájdete nižšie v časti „Ako model funguje“.</p></noscript>
+    <div class="presets" id="presets"><span>Východiskový scenár:</span></div>
+  </header>
+
+  <div class="layout">
+    <div class="main">
+      <section class="panel" style="display:flex;flex-direction:column;gap:14px">
+        <div class="yearbar">
+          <label for="yr">Sledovaný rok</label>
+          <input type="range" id="yr" min="2026" max="2050" step="1" value="2040">
+          <output id="yr-o">2040</output>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </section>
+
+      <section class="panel" style="display:flex;flex-direction:column;gap:12px">
+        <div class="charthead">
+          <h2>Ročná výroba podľa zdroja a reaktora</h2>
+          <p>Kliknutím na rok ho zvolíte ako sledovaný</p>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="chart"><canvas id="mix" role="img" aria-label="Skladaný graf ročnej výroby elektriny na Slovensku podľa zdroja a jadrového bloku 2010–2050 s prerušovanou čiarou spotreby">Skladaný stĺpcový graf ročnej výroby podľa zdroja s čiarou spotreby.</canvas></div>
+      </section>
+
+      <section class="panel" style="display:flex;flex-direction:column;gap:12px">
+        <div class="charthead">
+          <h2>Čistá ročná bilancia</h2>
+          <p>Nad nulou: čistý vývozca. Pod nulou: čistý dovozca.</p>
+        </div>
+        <div class="chart small"><canvas id="bal" role="img" aria-label="Čistá ročná bilancia elektriny, výroba mínus spotreba, 2010–2050">Stĺpcový graf výroby mínus spotreby za rok.</canvas></div>
+      </section>
+
+      <section class="panel" style="display:flex;flex-direction:column;gap:12px">
+        <div class="charthead">
+          <h2>Zimná večerná špička</h2>
+          <p>Disponibilný domáci výkon oproti špičkovému zaťaženiu, 2025–2050</p>
+        </div>
+        <div class="legend" id="legend-cap"></div>
+        <div class="chart mid"><canvas id="cap" role="img" aria-label="Skladaný graf disponibilného výkonu v zimnej špičke podľa zdroja a čiary špičkového zaťaženia s flexibilitou a bez nej, 2025–2050">Disponibilný výkon v zimnej špičke oproti zaťaženiu.</canvas></div>
+      </section>
+
+      <section class="panel" style="display:flex;flex-direction:column;gap:12px">
+        <div class="charthead">
+          <h2>Spotreba podľa zložiek</h2>
+          <p>Súčet zložiek je čiara spotreby v hornom grafe</p>
+        </div>
+        <div class="legend" id="legend-dem"></div>
+        <div class="chart mid"><canvas id="dem" role="img" aria-label="Skladaný graf ročnej spotreby elektriny podľa zložiek 2010–2050">Ročná spotreba podľa zložiek.</canvas></div>
+      </section>
+
+      <section class="panel notes">
+        <h2 style="color:var(--ink)">Ako model funguje</h2>
+        <ul>
+          <li>Výroba reaktora je čistá v TWh za rok pri približne 90 % dostupnosti. V roku odstavenia blok vyrobí polovicu ročnej výroby. Mochovce 4 majú v roku spúšťania 2026 započítaných 0,6 TWh.</li>
+          <li>Nový veľký blok: výkon × 8,76 × 0,9, v prvom roku 30 % z toho. Malé modulárne reaktory (SMR) rovnako, v prvom roku 50 %.</li>
+          <li>Fotovoltika vyrobí asi 1,08 TWh na GW, vietor asi 2,2 TWh na GW. Výkon sa interpoluje medzi cieľmi pre roky 2030, 2040 a 2050.</li>
+          <li>Spotreba je súčet zložiek. Základná spotreba začína na dnešnej úrovni, nové zložky (elektromobilita, tepelné čerpadlá, priemysel, dátové centrá) od nuly v roku 2025. Hodnota pre rok 2030 sa interpoluje medzi rokmi 2025 a 2040.</li>
+          <li>Batérie energiu nevyrábajú, len ju presúvajú v čase. V ročnej bilancii sa prejavia iba stratami (výkon × dĺžka × počet cyklov × (1 − účinnosť)), ktoré sa pripočítajú k spotrebe. Ich hlavný prínos je vo výkone počas špičky.</li>
+          <li>Odhad pre január: jadro 8,75 % ročnej výroby (výmena paliva mimo zimy), plyn/KVET 12 %, vietor 11 %, biomasa 9,5 %, voda 6,5 %, fotovoltika 3 %. Spotreba: základná 10 %, tepelné čerpadlá 17 %, ostatné nové zložky 8,5 %.</li>
+          <li>Zimná špička: priemerný januárový výkon každej zložky spotreby × koeficient špičky (základná 1,25, elektromobily 1,6, tepelné čerpadlá 1,4, priemysel 1,05, dátové centrá 1,0). Flexibilná časť zložky sa presunie mimo špičky, kde je zaťaženie asi na 70 % priemeru. Agregovaná flexibilita (riadenie odberu cez agregátorov) špičku priamo znižuje.</li>
+          <li>Disponibilný výkon v špičke: jadro 95 % čistého výkonu, voda vrátane prečerpávacích elektrární 1,5 GW, plyn podľa nastaveného výkonu, biomasa asi 0,27 GW, vietor 10 % inštalovaného výkonu, fotovoltika nula, batérie výkon × dĺžka/4 h (najviac 100 %). Chýbajúci výkon môže pokryť dovoz cez prepojenia so susedmi.</li>
+          <li>História (2010–2025) je zaokrúhlená rekonštrukcia, nie oficiálna štatistika. Model nesleduje hodinovú prevádzku ani ceny.</li>
+        </ul>
+        <div class="tools">
+          <button type="button" id="copy">Kopírovať dáta ako CSV</button>
+          <span id="copy-msg" style="font-size:12px;align-self:center"></span>
+        </div>
+        <textarea id="csv" hidden aria-label="Dáta scenára vo formáte CSV" readonly></textarea>
+        <div>Zdroje: <a href="https://world-nuclear.org/information-library/country-profiles/countries-o-s/slovakia" target="_blank" rel="noopener">World Nuclear Association</a>, <a href="https://www.grs.de/en/nuclear-energy-slovakia-02032023" target="_blank" rel="noopener">GRS</a>, <a href="https://www.world-nuclear-news.org/articles/power-start-up-for-mochovce-4" target="_blank" rel="noopener">World Nuclear News</a>, <a href="https://www.electricitymaps.com/grid-in-review-2025/slovakia" target="_blank" rel="noopener">Electricity Maps</a>.</div>
+      </section>
+    </div>
+
+    <aside class="panel" id="controls">
+      <div class="sec" id="sec-cons"><h3>Spotreba podľa zložiek</h3><p class="hint">Pre každú zložku nastavte ročnú spotrebu v rokoch 2040 a 2050 a aký podiel dokáže byť riadený mimo špičky.</p></div>
+      <div class="sec" id="sec-dr"><h3>Agregovaná flexibilita</h3><p class="hint">Výkon, o ktorý agregátori a veľkí odberatelia vedia znížiť odber počas špičky.</p></div>
+      <div class="sec" id="sec-bat"><h3>Batériové úložiská</h3></div>
+      <div class="sec" id="sec-nuc"><h3>Existujúce reaktory</h3><p class="hint">Zrušením zaškrtnutia blok odstavíte od roku 2026. Posuvníky nastavujú ročnú výrobu a posledný rok prevádzky.</p></div>
+      <div class="sec" id="sec-new"><h3>Nové jadrové zdroje</h3></div>
+      <div class="sec" id="sec-res"><h3>Výkon fotovoltiky a vetra</h3></div>
+      <div class="sec" id="sec-oth"><h3>Voda, biomasa a plyn</h3></div>
+      <div class="sec"><button type="button" id="reset">Obnoviť základný scenár</button></div>
+    </aside>
+  </div>
+
+  <footer class="site-foot">
+    <span>Autor: <a href="https://www.nosko.sk/">Andrej Nosko</a> · analytik energetickej bezpečnosti a energetickej politiky EÚ</span>
+    <span><a href="https://www.nosko.sk/">www.nosko.sk</a></span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function(){
+document.documentElement.lang='sk';
+const Y=[];for(let y=2010;y<=2050;y++)Y.push(y);
+const CY=Y.filter(y=>y>=2025);
+const HE=2025;
+function interp(a,y){const k=Object.keys(a).map(Number).sort((p,q)=>p-q);if(y<=k[0])return a[k[0]];if(y>=k[k.length-1])return a[k[k.length-1]];for(let i=0;i<k.length-1;i++){if(y>=k[i]&&y<=k[i+1]){const t=(y-k[i])/(k[i+1]-k[i]);return a[k[i]]+t*(a[k[i+1]]-a[k[i]]);}}return 0;}
+const H={coal:{2010:3.8,2015:3.2,2020:1.7,2023:0.8,2024:0.2,2025:0},gas:{2010:2.5,2015:2.2,2020:3.3,2023:2.5,2025:2.8},hydro:{2010:5.5,2015:3.8,2020:4.6,2023:4.6,2025:4.5},bio:{2010:0.8,2015:1.7,2020:1.9,2023:1.7,2025:1.8},solar:{2010:0.02,2012:0.5,2020:0.7,2023:0.8,2025:1.3},cons:{2010:28.8,2015:29.8,2020:29.6,2023:26,2024:26.4,2025:26.5}};
+const UNITS=[
+ {id:'B3',name:'Bohunice 3',sub:'V2 · od 1984',start:1984,hist:3.9,gw:0.472,retMax:2070},
+ {id:'B4',name:'Bohunice 4',sub:'V2 · od 1985',start:1985,hist:3.9,gw:0.472,retMax:2070},
+ {id:'M1',name:'Mochovce 1',sub:'od 1998',start:1998,hist:3.6,gw:0.44,retMax:2080},
+ {id:'M2',name:'Mochovce 2',sub:'od 1999',start:1999,hist:3.6,gw:0.44,retMax:2080},
+ {id:'M3',name:'Mochovce 3',sub:'od 2023',start:2023,hist:3.6,gw:0.44,first:2.5,retMax:2090},
+ {id:'M4',name:'Mochovce 4',sub:'v sieti 2026',start:2026,hist:3.6,gw:0.44,first:0.6,retMax:2090}];
+const COMPS=[
+ {k:'base',n:'Základná spotreba',sub:'dnešné domácnosti, služby a priemysel',jan:0.10,pf:1.25,min:16,max:32,fmax:30},
+ {k:'ev',n:'Elektromobilita',sub:'osobné a nákladné vozidlá',jan:0.085,pf:1.6,min:0,max:14,fmax:90},
+ {k:'hp',n:'Tepelné čerpadlá a vykurovanie',sub:'budovy a centrálne teplo',jan:0.17,pf:1.4,min:0,max:14,fmax:70},
+ {k:'ind',n:'Elektrifikácia priemyslu a vodík',sub:'napr. elektrické oblúkové pece',jan:0.085,pf:1.05,min:0,max:16,fmax:60},
+ {k:'dc',n:'Dátové centrá a iné nové',sub:'nové veľké odbery',jan:0.085,pf:1.0,min:0,max:12,fmax:40}];
+const DEF={
+ comp:{base:{v40:25,v50:24,f:0},ev:{v40:4,v50:6,f:50},hp:{v40:4,v50:5.5,f:20},ind:{v40:5,v50:6.5,f:10},dc:{v40:2,v50:3,f:0}},
+ dr:{v30:0.2,v40:0.5,v50:0.8},
+ bat:{p30:0.3,p40:1,p50:1.5,h:2,cyc:300,eff:85},
+ u:{B3:{on:true,out:3.9,ret:2044},B4:{on:true,out:3.9,ret:2045},M1:{on:true,out:3.6,ret:2058},M2:{on:true,out:3.6,ret:2060},M3:{on:true,out:3.6,ret:2083},M4:{on:true,out:3.6,ret:2086}},
+ nb:{on:true,mw:1200,start:2042},smr:{on:false,mw:600,start:2038},
+ s30:3.2,s40:7.4,s50:9.3,w30:0.4,w40:2.5,w50:3.2,hydro:4.4,bio:1.9,gas:1.8,gasGW:1.3};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const PRESETS=[
+ {id:'base',n:'Základný',m:()=>{}},
+ {id:'nonew',n:'Bez nového veľkého bloku',m:p=>{p.nb.on=false}},
+ {id:'late',n:'Nový blok oneskorený na 2048',m:p=>{p.nb.start=2048}},
+ {id:'v2long',n:'Bohunice V2 na 70 rokov',m:p=>{p.u.B3.ret=2054;p.u.B4.ret=2055}},
+ {id:'elec',n:'Vysoká elektrifikácia',m:p=>{Object.assign(p.comp.ev,{v40:7,v50:10});Object.assign(p.comp.hp,{v40:6,v50:8});Object.assign(p.comp.ind,{v40:7,v50:9});Object.assign(p.comp.dc,{v40:3,v50:5});}},
+ {id:'res',n:'Rýchly rozvoj OZE',m:p=>{p.s30=5;p.s40=14;p.s50=18;p.w30=1;p.w40=5;p.w50=7;p.gas=1.2;Object.assign(p.bat,{p30:1,p40:3,p50:5,h:3});}},
+ {id:'flex',n:'Flexibilná sústava',m:p=>{p.comp.ev.f=80;p.comp.hp.f=40;p.comp.ind.f=25;p.comp.base.f=5;p.dr={v30:0.5,v40:1.5,v50:2.5};Object.assign(p.bat,{p30:0.8,p40:2,p50:3,h:4});}}];
+const KEY='sk-power-scenarios-sk-v2';
+let P=clone(DEF),preset='base',yr=2040;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.P&&s.P.u&&s.P.nb&&s.P.comp&&s.P.bat){P=Object.assign(clone(DEF),s.P);preset=s.preset||null;yr=s.yr||2040;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({P,preset,yr}))}catch(e){}}
+
+function unitOut(u,y){const p=P.u[u.id];if(y<u.start)return 0;if(y<=HE)return (y===u.start&&u.first!=null)?u.first:u.hist;if(!p.on)return 0;if(y===u.start&&u.first!=null)return u.first;if(y>p.ret)return 0;if(y===p.ret)return p.out*0.5;return p.out;}
+function newOut(c,y,firstShare){if(!c.on||y<c.start)return 0;const full=c.mw/1000*8.76*0.9;return y===c.start?full*firstShare:full;}
+const windGW=y=>y<=HE?0:interp({2025:0,2030:P.w30,2040:P.w40,2050:P.w50},y);
+const batGW=y=>y<2024?0:y<=HE?0.05:interp({2025:0.05,2030:P.bat.p30,2040:P.bat.p40,2050:P.bat.p50},y);
+const batLoss=y=>y<=HE?0:batGW(y)*P.bat.h*P.bat.cyc/1000*(1-P.bat.eff/100);
+const drGW=y=>y<=HE?0.1:interp({2025:0.1,2030:P.dr.v30,2040:P.dr.v40,2050:P.dr.v50},y);
+const compAt=(c,y)=>c.k==='base'?(y<=HE?interp(H.cons,y):interp({2025:26.5,2040:P.comp.base.v40,2050:P.comp.base.v50},y)):(y<=HE?0:interp({2025:0,2040:P.comp[c.k].v40,2050:P.comp[c.k].v50},y));
+const SER=[
+ ...UNITS.map(u=>({k:u.id,n:u.name,nuc:true,jan:0.0875,f:y=>unitOut(u,y)})),
+ {k:'NB',n:'Nový blok Bohunice',nuc:true,jan:0.0875,f:y=>newOut(P.nb,y,0.3)},
+ {k:'SMR',n:'SMR',nuc:true,jan:0.0875,f:y=>newOut(P.smr,y,0.5)},
+ {k:'coal',n:'Uhlie',jan:0.1,f:y=>y<=HE?interp(H.coal,y):0},
+ {k:'gas',n:'Plyn a KVET',jan:0.12,f:y=>y<=HE?interp(H.gas,y):y===2026?(2.8+P.gas)/2:P.gas},
+ {k:'hydro',n:'Voda',ren:true,jan:0.065,f:y=>y<=HE?interp(H.hydro,y):P.hydro},
+ {k:'bio',n:'Biomasa a bioplyn',ren:true,jan:0.095,f:y=>y<=HE?interp(H.bio,y):P.bio},
+ {k:'solar',n:'Fotovoltika',ren:true,jan:0.03,f:y=>y<=HE?interp(H.solar,y):interp({2025:1.2,2030:P.s30,2040:P.s40,2050:P.s50},y)*1.08},
+ {k:'wind',n:'Vietor',ren:true,jan:0.11,f:y=>windGW(y)*2.2}];
+function unitRatio(u,y){const o=unitOut(u,y);if(!o)return 0;const full=y<=HE?u.hist:P.u[u.id].out;return Math.min(1,o/full);}
+function newRatio(c,y){return (!c.on||y<c.start)?0:(y===c.start?0.5:1);}
+const CAP=[
+ {k:'nuc',n:'Jadro, existujúce bloky',v:'--s-M1',f:y=>UNITS.reduce((a,u)=>a+unitRatio(u,y)*u.gw*0.95,0)},
+ {k:'newnuc',n:'Nové jadro',v:'--s-NB',f:y=>newRatio(P.nb,y)*P.nb.mw/1000*0.95+newRatio(P.smr,y)*P.smr.mw/1000*0.95},
+ {k:'hydro',n:'Voda a prečerpávanie',v:'--s-hydro',f:y=>1.5*(y<=HE?1:P.hydro/4.4)},
+ {k:'gas',n:'Plyn',v:'--s-gas',f:y=>y<2027?1.3:P.gasGW},
+ {k:'bio',n:'Biomasa',v:'--s-bio',f:y=>(y<=HE?1.8:P.bio)/7},
+ {k:'wind',n:'Vietor (10 %)',v:'--s-wind',f:y=>windGW(y)*0.1},
+ {k:'bat',n:'Batérie',v:'--s-bat',f:y=>batGW(y)*Math.min(1,P.bat.h/4)}];
+function peakAt(y){let raw=0,man=0;COMPS.forEach(c=>{const avg=compAt(c,y)*c.jan/744*1000;const f=y<=HE?0:P.comp[c.k].f/100;raw+=avg*c.pf;man+=avg*(c.pf-f*(c.pf-0.7));});return{raw,man:Math.max(0,man-drGW(y))};}
+function compute(){const d={};SER.forEach(s=>d[s.k]=Y.map(y=>+s.f(y).toFixed(3)));
+ const comp={};COMPS.forEach(c=>comp[c.k]=Y.map(y=>+compAt(c,y).toFixed(3)));
+ const loss=Y.map(y=>+batLoss(y).toFixed(3));
+ const prod=Y.map((y,i)=>SER.reduce((a,s)=>a+d[s.k][i],0));
+ const cons=Y.map((y,i)=>COMPS.reduce((a,c)=>a+comp[c.k][i],0)+loss[i]);
+ const cap={};CAP.forEach(c=>cap[c.k]=CY.map(y=>+c.f(y).toFixed(3)));
+ const pk=CY.map(peakAt);
+ return{d,comp,loss,prod,cons,bal:prod.map((p,i)=>p-cons[i]),cap,peakRaw:pk.map(p=>p.raw),peakMan:pk.map(p=>p.man),firm:CY.map((y,i)=>CAP.reduce((a,c)=>a+cap[c.k][i],0))};}
+
+/* controls */
+const get=path=>path.split('.').reduce((o,k)=>o[k],P);
+const set=(path,v)=>{const ks=path.split('.');const last=ks.pop();ks.reduce((o,k)=>o[k],P)[last]=v;};
+const dc=(v,d=1)=>(+v).toFixed(d).replace('.',',');
+const FMT={twh:v=>dc(v)+' TWh',gw:v=>dc(v)+' GW',yr:v=>v>2050?v+' (po 2050)':String(v),mw:v=>Number(v).toLocaleString('sk-SK')+' MW',pct:v=>Math.round(v)+' %',h:v=>dc(v)+' h',cyc:v=>v+' ročne'};
+function sl(id,label,min,max,step,fmt,path){return `<div class="sl"><div class="sl-top"><label for="${id}">${label}</label><output id="${id}-o" data-o="${path}" data-f="${fmt}"></output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" data-path="${path}" data-f="${fmt}"></div>`;}
+function chk(id,path){return `<input type="checkbox" id="${id}" data-path="${path}">`;}
+const sw=v=>`<i style="background:var(${v})"></i>`;
+const cons=document.getElementById('sec-cons');
+COMPS.forEach(c=>{cons.insertAdjacentHTML('beforeend',`<div class="unit"><div class="unit-h" style="cursor:default">${sw('--c-'+c.k)}${c.n}<small>${c.sub}</small></div><div class="grid2">${sl('c-'+c.k+'-40','2040',c.min,c.max,0.5,'twh','comp.'+c.k+'.v40')}${sl('c-'+c.k+'-50','2050',c.min,c.max,0.5,'twh','comp.'+c.k+'.v50')}${sl('c-'+c.k+'-f','Flexibilná',0,c.fmax,5,'pct','comp.'+c.k+'.f')}</div></div>`);});
+cons.insertAdjacentHTML('beforeend',`<p class="hint" style="margin:0">Flexibilná časť je spotreba, ktorú sa dá presunúť mimo večernej špičky, napríklad nočné nabíjanie áut alebo predhriatie budov.</p>`);
+document.getElementById('sec-dr').insertAdjacentHTML('beforeend',`<div class="grid2">${sl('dr30','2030',0,3,0.1,'gw','dr.v30')}${sl('dr40','2040',0,4,0.1,'gw','dr.v40')}${sl('dr50','2050',0,5,0.1,'gw','dr.v50')}</div><p class="hint" style="margin:0">Dnes rádovo 0,1 GW.</p>`);
+document.getElementById('sec-bat').insertAdjacentHTML('beforeend',
+ `<div style="display:flex;align-items:center;gap:6px;font-size:13px">${sw('--s-bat')}Inštalovaný výkon (dnes asi 0,05 GW)</div><div class="grid2">${sl('b30','2030',0,4,0.1,'gw','bat.p30')}${sl('b40','2040',0,8,0.1,'gw','bat.p40')}${sl('b50','2050',0,10,0.1,'gw','bat.p50')}</div>`+
+ `<div class="grid2">${sl('bh','Dĺžka',1,8,0.5,'h','bat.h')}${sl('bc','Cykly',100,365,5,'cyc','bat.cyc')}${sl('be','Účinnosť',75,95,1,'pct','bat.eff')}</div><p class="hint" style="margin:0" id="bat-info"></p>`);
+const nuc=document.getElementById('sec-nuc');
+UNITS.forEach(u=>{nuc.insertAdjacentHTML('beforeend',`<div class="unit" id="row-${u.id}"><label class="unit-h" for="on-${u.id}">${chk('on-'+u.id,'u.'+u.id+'.on')}${sw('--s-'+u.id)}${u.name}<small>${u.sub}</small></label><div class="pair">${sl('out-'+u.id,'Výroba',2.8,4.3,0.1,'twh','u.'+u.id+'.out')}${sl('ret-'+u.id,'Posledný rok',2026,u.retMax,1,'yr','u.'+u.id+'.ret')}</div></div>`);});
+document.getElementById('sec-new').insertAdjacentHTML('beforeend',
+ `<div class="unit" id="row-NB"><label class="unit-h" for="on-NB">${chk('on-NB','nb.on')}${sw('--s-NB')}Nový veľký blok, Bohunice<small>~1 200 MW</small></label><div class="pair">${sl('mw-NB','Výkon',1000,1650,50,'mw','nb.mw')}${sl('st-NB','Prvá výroba',2035,2050,1,'yr','nb.start')}</div></div>`+
+ `<div class="unit" id="row-SMR"><label class="unit-h" for="on-SMR">${chk('on-SMR','smr.on')}${sw('--s-SMR')}Malé modulárne reaktory<small>spolu</small></label><div class="pair">${sl('mw-SMR','Výkon',150,1500,50,'mw','smr.mw')}${sl('st-SMR','Prvá výroba',2033,2050,1,'yr','smr.start')}</div></div>`);
+document.getElementById('sec-res').insertAdjacentHTML('beforeend',
+ `<div style="display:flex;align-items:center;gap:6px;font-size:13px">${sw('--s-solar')}Fotovoltika (asi 1,2 GW v 2025)</div><div class="grid2">${sl('s30','2030',1.2,10,0.1,'gw','s30')}${sl('s40','2040',1.2,20,0.1,'gw','s40')}${sl('s50','2050',1.2,25,0.1,'gw','s50')}</div>`+
+ `<div style="display:flex;align-items:center;gap:6px;font-size:13px">${sw('--s-wind')}Vietor (v 2025 takmer žiadny)</div><div class="grid2">${sl('w30','2030',0,3,0.1,'gw','w30')}${sl('w40','2040',0,8,0.1,'gw','w40')}${sl('w50','2050',0,10,0.1,'gw','w50')}</div>`);
+document.getElementById('sec-oth').insertAdjacentHTML('beforeend',
+ sl('hydro','Voda, priemerný rok',3,5.5,0.1,'twh','hydro')+sl('bio','Biomasa a bioplyn',0.5,3.5,0.1,'twh','bio')+sl('gas','Plyn a KVET, ročná výroba',0,6,0.1,'twh','gas')+sl('gasGW','Plyn, výkon pripravený na špičku',0,4,0.1,'gw','gasGW')+`<p class="hint" style="margin:0">Hodnoty platia od roku 2027, rok 2026 je prechodný. Plynový výkon môže v budúcnosti bežať aj na biometán alebo vodík.</p>`);
+
+const pr=document.getElementById('presets');
+PRESETS.forEach(p=>pr.insertAdjacentHTML('beforeend',`<button type="button" data-preset="${p.id}" aria-pressed="false">${p.n}</button>`));
+pr.addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;const p=PRESETS.find(x=>x.id===b.dataset.preset);P=clone(DEF);p.m(P);preset=p.id;syncUI();update();save();});
+document.getElementById('reset').addEventListener('click',()=>{P=clone(DEF);preset='base';syncUI();update();save();});
+document.getElementById('controls').addEventListener('input',e=>{const el=e.target;const path=el.dataset.path;if(!path)return;set(path,el.type==='checkbox'?el.checked:+el.value);preset=null;outputs();update();save();});
+function outputs(){document.querySelectorAll('[data-o]').forEach(o=>o.textContent=FMT[o.dataset.f](get(o.dataset.o)));
+ [...UNITS.map(u=>[u.id,P.u[u.id].on]),['NB',P.nb.on],['SMR',P.smr.on]].forEach(([id,on])=>document.getElementById('row-'+id).classList.toggle('off',!on));
+ document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===preset)));
+ const g=P.bat.p40;document.getElementById('bat-info').textContent=`V roku 2040: ${dc(g)} GW × ${dc(P.bat.h)} h = ${dc(g*P.bat.h)} GWh kapacity, v špičke sa počíta ${dc(g*Math.min(1,P.bat.h/4))} GW. Straty ${dc(batLoss(2040),2)} TWh ročne.`;}
+function syncUI(){document.querySelectorAll('[data-path]').forEach(el=>{const v=get(el.dataset.path);if(el.type==='checkbox')el.checked=!!v;else el.value=v;});outputs();}
+
+/* charts */
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const yrIn=document.getElementById('yr'),yrOut=document.getElementById('yr-o');
+yrIn.value=yr;yrOut.textContent=yr;
+function redrawMarks(){[mix,bal,cap,dem].forEach(c=>c.update('none'));}
+yrIn.addEventListener('input',()=>{yr=+yrIn.value;yrOut.textContent=yr;kpis(compute());redrawMarks();save();});
+document.getElementById('legend').innerHTML=SER.map(s=>`<span>${sw('--s-'+s.k)}${s.n}</span>`).join('')+`<span><i class="line"></i>Spotreba</span>`;
+document.getElementById('legend-cap').innerHTML=CAP.map(c=>`<span>${sw(c.v)}${c.n}</span>`).join('')+`<span><i class="line"></i>Špička s flexibilitou</span><span><i class="line dot"></i>Špička bez riadenia</span>`;
+document.getElementById('legend-dem').innerHTML=COMPS.map(c=>`<span>${sw('--c-'+c.k)}${c.n}</span>`).join('')+`<span>${sw('--c-loss')}Straty v batériách</span>`;
+function mkMarks(labels){return{id:'marks',beforeDatasetsDraw(ch){const x=ch.scales.x,a=ch.chartArea,g=ch.ctx;const i=labels.indexOf(yr);if(i<0)return;const w=(x.getPixelForValue(1)-x.getPixelForValue(0));g.save();g.fillStyle=css('--accent-soft');g.fillRect(x.getPixelForValue(i)-w/2,a.top,w,a.bottom-a.top);g.restore();},
+ afterDraw(ch){const hi=labels.indexOf(HE);if(hi<0||hi===0)return;const x=ch.scales.x,a=ch.chartArea,g=ch.ctx;const px=(x.getPixelForValue(hi)+x.getPixelForValue(hi+1))/2;g.save();g.strokeStyle=css('--faint');g.setLineDash([4,4]);g.beginPath();g.moveTo(px,a.top);g.lineTo(px,a.bottom);g.stroke();g.setLineDash([]);g.fillStyle=css('--muted');g.font='11px "IBM Plex Mono", monospace';g.fillText('scenár →',px+5,a.top+12);g.restore();}};}
+const tick=()=>({color:css('--muted'),font:{family:'"IBM Plex Mono", monospace',size:11}});
+const xAxis=(labels,stacked)=>({stacked,grid:{display:false},ticks:{...tick(),autoSkip:false,maxRotation:0,callback:(v,i)=>labels[i]%5===0?labels[i]:''}});
+function pickFrom(labels){return (e,ch)=>{const pts=ch.getElementsAtEventForMode(e,'index',{intersect:false},false);if(!pts.length)return;const y=labels[pts[0].index];if(y<2026)return;yr=y;yrIn.value=y;yrOut.textContent=y;kpis(compute());redrawMarks();save();};}
+const base={responsive:true,maintainAspectRatio:false,animation:{duration:250},interaction:{mode:'index',intersect:false}};
+const r0=compute();
+const mix=new Chart(document.getElementById('mix'),{
+ data:{labels:Y,datasets:[...SER.map(s=>({type:'bar',label:s.n,key:'--s-'+s.k,data:r0.d[s.k],stack:'p',borderWidth:0,categoryPercentage:0.92,barPercentage:1,order:2})),
+  {type:'line',label:'Spotreba',key:'--cons',line:true,data:r0.cons,stack:'c',borderDash:[6,4],borderWidth:2.5,pointRadius:0,pointHoverRadius:4,tension:0.25,order:0}]},
+ options:{...base,onClick:pickFrom(Y),
+  plugins:{legend:{display:false},tooltip:{filter:i=>+i.raw>0.001,itemSort:(a,b)=>b.datasetIndex-a.datasetIndex,callbacks:{title:it=>String(it[0].label)+(+it[0].label<=HE?' (história)':' (scenár)'),label:i=>` ${i.dataset.label}: ${dc(i.raw,2)} TWh`,footer:it=>{const idx=it[0].dataIndex;const r=compute();return `Výroba: ${dc(r.prod[idx])} TWh\nBilancia: ${r.bal[idx]>=0?'+':''}${dc(r.bal[idx])} TWh`;}}}},
+  scales:{x:xAxis(Y,true),y:{stacked:true,beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{...tick(),callback:v=>v+' TWh'}}}},
+ plugins:[mkMarks(Y)]});
+const bal=new Chart(document.getElementById('bal'),{type:'bar',
+ data:{labels:Y,datasets:[{label:'Čistá bilancia',data:r0.bal,borderWidth:0,categoryPercentage:0.92,barPercentage:1,borderRadius:2}]},
+ options:{...base,interaction:{mode:'nearest',intersect:false,axis:'x'},onClick:pickFrom(Y),plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>{const v=+i.raw;return v>=0?` Čistý vývoz ${dc(v)} TWh`:` Čistý dovoz ${dc(Math.abs(v))} TWh`;}}}},
+  scales:{x:xAxis(Y,false),y:{grid:{color:c=>c.tick.value===0?css('--faint'):css('--grid')},border:{display:false},ticks:{...tick(),callback:v=>(v>0?'+':'')+v}}}},
+ plugins:[mkMarks(Y)]});
+const cap=new Chart(document.getElementById('cap'),{
+ data:{labels:CY,datasets:[...CAP.map(c=>({type:'bar',label:c.n,key:c.v,data:r0.cap[c.k],stack:'p',borderWidth:0,categoryPercentage:0.9,barPercentage:1,order:2})),
+  {type:'line',label:'Špička s flexibilitou',key:'--cons',line:true,data:r0.peakMan,stack:'m',borderDash:[6,4],borderWidth:2.5,pointRadius:0,pointHoverRadius:4,tension:0.25,order:0},
+  {type:'line',label:'Špička bez riadenia',key:'--muted',line:true,data:r0.peakRaw,stack:'r',borderDash:[2,3],borderWidth:2,pointRadius:0,pointHoverRadius:3,tension:0.25,order:1}]},
+ options:{...base,onClick:pickFrom(CY),
+  plugins:{legend:{display:false},tooltip:{filter:i=>+i.raw>0.001,itemSort:(a,b)=>b.datasetIndex-a.datasetIndex,callbacks:{label:i=>` ${i.dataset.label}: ${dc(i.raw,2)} GW`,footer:it=>{const idx=it[0].dataIndex;const r=compute();const m=r.firm[idx]-r.peakMan[idx];return `Disponibilný výkon: ${dc(r.firm[idx])} GW\n${m>=0?'Rezerva':'Chýba, pokryje dovoz'}: ${dc(Math.abs(m))} GW`;}}}},
+  scales:{x:xAxis(CY,true),y:{stacked:true,beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{...tick(),callback:v=>v+' GW'}}}},
+ plugins:[mkMarks(CY)]});
+const dem=new Chart(document.getElementById('dem'),{type:'bar',
+ data:{labels:Y,datasets:[...COMPS.map(c=>({label:c.n,key:'--c-'+c.k,data:r0.comp[c.k],stack:'d',borderWidth:0,categoryPercentage:0.92,barPercentage:1})),{label:'Straty v batériách',key:'--c-loss',data:r0.loss,stack:'d',borderWidth:0,categoryPercentage:0.92,barPercentage:1}]},
+ options:{...base,onClick:pickFrom(Y),
+  plugins:{legend:{display:false},tooltip:{filter:i=>+i.raw>0.001,itemSort:(a,b)=>b.datasetIndex-a.datasetIndex,callbacks:{label:i=>` ${i.dataset.label}: ${dc(i.raw,2)} TWh`,footer:it=>{const r=compute();return `Spolu: ${dc(r.cons[it[0].dataIndex])} TWh`;}}}},
+  scales:{x:xAxis(Y,true),y:{stacked:true,beginAtZero:true,grid:{color:css('--grid')},border:{display:false},ticks:{...tick(),callback:v=>v+' TWh'}}}},
+ plugins:[mkMarks(Y)]});
+function paint(){[mix,cap,dem].forEach(ch=>ch.data.datasets.forEach(ds=>{const c=css(ds.key);if(ds.line){ds.borderColor=c;ds.backgroundColor=c;}else ds.backgroundColor=c;}));
+ [mix,bal,cap,dem].forEach(ch=>{ch.options.scales.x.ticks.color=css('--muted');ch.options.scales.y.ticks.color=css('--muted');if(ch!==bal)ch.options.scales.y.grid.color=css('--grid');});}
+function colorBal(r){bal.data.datasets[0].backgroundColor=r.bal.map(v=>v>=0?css('--accent'):css('--bad'));}
+const f1=v=>dc(v);
+function kpis(r){const i=Y.indexOf(yr),ci=CY.indexOf(yr);const prod=r.prod[i],cons=r.cons[i],b=r.bal[i];
+ const nucl=SER.filter(s=>s.nuc).reduce((a,s)=>a+r.d[s.k][i],0),ren=SER.filter(s=>s.ren).reduce((a,s)=>a+r.d[s.k][i],0);
+ const jp=SER.reduce((a,s)=>a+r.d[s.k][i]*s.jan,0),jc=COMPS.reduce((a,c)=>a+r.comp[c.k][i]*c.jan,0)+r.loss[i]/12,jb=jp-jc;
+ const c25=r.cons[Y.indexOf(2025)],newc=COMPS.filter(c=>c.k!=='base').reduce((a,c)=>a+r.comp[c.k][i],0);
+ const firm=r.firm[ci],pm=r.peakMan[ci],praw=r.peakRaw[ci],m=firm-pm;
+ const bs=b>=0.5?['good','Čistý vývozca']:b>=-1?['warn','Takmer vyrovnaná']:['bad','Čistý dovozca'];
+ const js=jb>=0?['good','Pokryté domácou výrobou']:jb>=-0.4?['warn','Malá potreba dovozu']:['bad','Zimný deficit, dovoz'];
+ const ms=m>=0.5?['good','Dostatočná rezerva']:m>=0?['warn','Tesná rezerva']:['bad','Závislosť od dovozu'];
+ const lc=prod>0?(nucl+ren)/prod*100:0;
+ document.getElementById('kpis').innerHTML=
+ `<div class="kpi"><span class="l">Výroba ${yr}</span><span class="v">${f1(prod)} <small>TWh</small></span><span class="s">Jadro ${f1(nucl)} TWh (${prod?Math.round(nucl/prod*100):0} %)</span></div>`+
+ `<div class="kpi"><span class="l">Spotreba ${yr}</span><span class="v">${f1(cons)} <small>TWh</small></span><span class="s">${cons>=c25?'+':''}${Math.round((cons/c25-1)*100)} % oproti 2025, nové zložky ${f1(newc)} TWh</span></div>`+
+ `<div class="kpi"><span class="l">Ročná bilancia</span><span class="v">${b>=0?'+':'−'}${f1(Math.abs(b))} <small>TWh</small></span><span class="pill ${bs[0]}">${bs[1]}</span></div>`+
+ `<div class="kpi"><span class="l">Nízkouhlíkový podiel</span><span class="v">${Math.round(lc)}<small> %</small></span><span class="s">OZE ${prod?Math.round(ren/prod*100):0} % výroby</span></div>`+
+ `<div class="kpi"><span class="l">Odhad na január</span><span class="v">${jb>=0?'+':'−'}${f1(Math.abs(jb))} <small>TWh</small></span><span class="s">${f1(jp)} vyrobené vs ${f1(jc)} spotreba</span><span class="pill ${js[0]}">${js[1]}</span></div>`+
+ `<div class="kpi"><span class="l">Zimná špička</span><span class="v">${m>=0?'+':'−'}${f1(Math.abs(m))} <small>GW</small></span><span class="s">${f1(firm)} GW k dispozícii vs ${f1(pm)} GW špička (bez riadenia ${f1(praw)})</span><span class="pill ${ms[0]}">${ms[1]}</span></div>`;}
+function update(){const r=compute();
+ SER.forEach((s,k)=>mix.data.datasets[k].data=r.d[s.k]);mix.data.datasets[SER.length].data=r.cons;
+ bal.data.datasets[0].data=r.bal;colorBal(r);
+ CAP.forEach((c,k)=>cap.data.datasets[k].data=r.cap[c.k]);cap.data.datasets[CAP.length].data=r.peakMan;cap.data.datasets[CAP.length+1].data=r.peakRaw;
+ COMPS.forEach((c,k)=>dem.data.datasets[k].data=r.comp[c.k]);dem.data.datasets[COMPS.length].data=r.loss;
+ [mix,bal,cap,dem].forEach(c=>c.update());kpis(r);outputs();}
+paint();syncUI();update();
+const retheme=()=>{paint();update();};
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);}catch(e){}
+new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* csv */
+document.getElementById('copy').addEventListener('click',()=>{const r=compute();
+ const head=['rok',...SER.map(s=>s.n),'vyroba',...COMPS.map(c=>c.n),'straty baterii','spotreba','bilancia','disponibilny vykon GW','spicka s flexibilitou GW','spicka bez riadenia GW'];
+ const rows=Y.map((y,i)=>{const ci=CY.indexOf(y);const g=a=>ci<0?'':a[ci].toFixed(2);return [y,...SER.map(s=>r.d[s.k][i].toFixed(2)),r.prod[i].toFixed(2),...COMPS.map(c=>r.comp[c.k][i].toFixed(2)),r.loss[i].toFixed(3),r.cons[i].toFixed(2),r.bal[i].toFixed(2),g(r.firm),g(r.peakMan),g(r.peakRaw)].join(',');});
+ const txt=[head.join(','),...rows].join('\n');const ta=document.getElementById('csv'),msg=document.getElementById('copy-msg');
+ const fallback=()=>{ta.hidden=false;ta.value=txt;ta.focus();ta.select();msg.textContent='Kopírovanie je tu zablokované. Dáta sú označené nižšie, skopírujte ich ručne.';};
+ try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Skopírovaných '+Y.length+' rokov do schránky.';},fallback);}catch(e){fallback();}});
+})();
+</script>
+
+</body>
+</html>
